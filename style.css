@@ -1,0 +1,100 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #1d1e22 0%, #33383e 100%);
+  --card-bg: #17181a;
+  --text-main: #ffffff;
+  --btn-num: #2d2f33;
+  --btn-operator: #ff9f0a;
+  --btn-action: #a5a5a5;
+  --btn-hover: #3d4045;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: var(--bg-gradient);
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.calculator-card {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  width: 320px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.display-container {
+  padding: 20px 10px;
+  margin-bottom: 10px;
+}
+
+#display {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 3.5rem;
+  text-align: right;
+  outline: none;
+  font-weight: 300;
+  overflow: hidden;
+}
+
+/* Button Grid */
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+button {
+  aspect-ratio: 1/1; /* Makes buttons perfectly square/circular */
+  border-radius: 50%; /* Circular Apple-style buttons */
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Number Buttons */
+button {
+  background-color: var(--btn-num);
+  color: white;
+}
+
+button:hover {
+  filter: brightness(1.3);
+}
+
+button:active {
+  transform: scale(0.9);
+}
+
+/* Operator Buttons (+, -, *, /) */
+.btn-operator {
+  background-color: var(--btn-operator);
+  color: white;
+  font-size: 1.8rem;
+}
+
+/* Top Row Action Buttons (AC, DEL, %) */
+.btn-action {
+  background-color: var(--btn-action);
+  color: black;
+}
+
+/* Equals Button */
+.btn-equals {
+  background-color: var(--btn-operator);
+  color: white;
+  aspect-ratio: auto; /* Allow it to span columns */
+  border-radius: 40px; /* Pill shape */
+}
